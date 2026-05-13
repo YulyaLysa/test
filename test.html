@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Аналітик чи Програміст?</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            height: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background-color: #3498db;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-number {
+            color: #3498db;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option-button {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .option-button:hover {
+            border-color: #3498db;
+            background-color: #f7fbff;
+        }
+
+        .option-button:active {
+            transform: translateY(1px);
+        }
+
+        .option-button-content {
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .hint-block {
+            background-color: #fbfcfd;
+            border-left: 4px solid #e0e6ed;
+            padding: 15px 20px;
+            margin-top: 25px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .result-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            display: none;
+        }
+
+        .result-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .result-role {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #3498db;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .result-description {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .action-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 600;
+        }
+
+        .action-button:hover {
+            background-color: #2980b9;
+        }
+
+        @media (min-width: 768px) {
+            .options-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Програміст чи Аналітик?</h1>
+        <p class="subtitle">Дізнайтеся, яка роль в IT підходить вам найкраще.</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <div class="quiz-area" id="quizArea">
+        <!-- Questions will be dynamically loaded here -->
+    </div>
+
+    <div class="result-card" id="resultArea">
+        <div class="result-title">Ви більше схильні до ролі:</div>
+        <div class="result-role" id="resultRole"></div>
+        <p class="result-description" id="resultDescription"></p>
+        <button class="action-button" onclick="location.reload();">Пройти тест знову</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "Уявіть, що ви купуєте новий складний гаджет. Яка ваша перша дія?",
+            options: [
+                { text: "Вивчаю інструкцію, щоб зрозуміти всі його можливості та логіку роботи.", score: "analyst" },
+                { text: "Одразу вмикаю і змінюю налаштування під себе методом спроб і помилок.", score: "developer" }
+            ],
+            hint: "Подумайте, що вам важливіше: знати «як це працює» чи «як це змінити»."
+        },
+        {
+            question: "Який етап роботи над проєктом здається вам найбільш захопливим?",
+            options: [
+                { text: "Збір вимог, спілкування з людьми та пошук того, «що» саме треба зробити.", score: "analyst" },
+                { text: "Безпосереднє створення продукту та написання логіки того, «як» це буде працювати.", score: "developer" }
+            ],
+            hint: "Вас більше вабить процес дослідження чи процес конструювання?"
+        },
+        {
+            question: "Що б ви обрали як ідеальний результат робочого дня?",
+            options: [
+                { text: "Чітка та зрозуміла схема або звіт, що пояснює складну проблему.", score: "analyst" },
+                { text: "Функція або частина коду, яка працює без помилок після багатьох виправлень.", score: "developer" }
+            ],
+            hint: "Ваш результат — це інформація чи інструмент?"
+        },
+        {
+            question: "Як ви ставитеся до роботи з великими обсягами даних або таблиць?",
+            options: [
+                { text: "Мені подобається шукати в них закономірності та робити висновки.", score: "analyst" },
+                { text: "Мені цікавіше написати скрипт, який автоматично обробить ці дані за мене.", score: "developer" }
+            ],
+            hint: "Ви хочете самі розуміти дані чи навчити машину їх обробляти?"
+        },
+        {
+            question: "Що вас більше дратує в роботі?",
+            options: [
+                { text: "Коли я не розумію загальної картини та мети завдання.", score: "analyst" },
+                { text: "Коли через одну маленьку помилку (наприклад, кому) нічого не працює.", score: "developer" }
+            ],
+            hint: "Вас лякає відсутність сенсу чи технічна рутина?"
+        },
+        {
+            question: "Яка гра вам ближча за духом?",
+            options: [
+                { text: "Стратегія, де треба прораховувати ресурси та кроки суперника.", score: "analyst" },
+                { text: "Головоломка або конструктор, де треба зібрати щось із деталей.", score: "developer" }
+            ],
+            hint: "Ви більше планувальник чи майстер-конструктор?"
+        },
+        {
+            question: "Чи готові ви проводити багато часу в дискусіях, щоб узгодити деталі?",
+            options: [
+                { text: "Так, бо важливо, щоб усі однаково розуміли завдання.", score: "analyst" },
+                { text: "Ні, я краще швидше піду працювати над реалізацією в спокої.", score: "developer" }
+            ],
+            hint: "Що для вас ефективніше: обговорення чи автономна праця?"
+        },
+        {
+            question: "Ви помітили помилку в системі. Ваша реакція?",
+            options: [
+                { text: "Досліджую, чому вона виникла і як вона впливає на користувачів.", score: "analyst" },
+                { text: "Відкриваю код і намагаюся якомога швидше «полагодити» його.", score: "developer" }
+            ],
+            hint: "Вас цікавить «чому це сталося» чи «як це прибрати»?"
+        },
+        {
+            question: "Який опис посади звучить привабливіше?",
+            options: [
+                { text: "Архітектор рішень, який проектує логіку взаємодії.", score: "analyst" },
+                { text: "Інженер-розробник, який створює надійні механізми.", score: "developer" }
+            ],
+            hint: "Ви хочете бути тим, хто креслить план, чи тим, хто будує стіни?"
+        },
+        {
+            question: "Якби ви писали книгу про IT, про що б вона була?",
+            options: [
+                { text: "Про те, як технології змінюють бізнес та життя людей.", score: "analyst" },
+                { text: "Про елегантні алгоритми та красу чистого коду.", score: "developer" }
+            ],
+            hint: "Ваша історія про людей та потреби чи про логіку та структури?"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let scores = { analyst: 0, developer: 0 };
+
+    const quizArea = document.getElementById('quizArea');
+    const resultArea = document.getElementById('resultArea');
+    const progressFill = document.getElementById('progressFill');
+    const resultRole = document.getElementById('resultRole');
+    const resultDescription = document.getElementById('resultDescription');
+
+    function loadQuestion() {
+        const question = questions[currentQuestionIndex];
+        const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+        progressFill.style.width = `${progressPercent}%`;
+
+        quizArea.innerHTML = `
+            <div class="question-card">
+                <div class="question-number">Запитання ${currentQuestionIndex + 1} з ${questions.length}</div>
+                <div class="question-text">${question.question}</div>
+                <div class="options-list">
+                    ${question.options.map((option, index) => `
+                        <button class="option-button" onclick="answerQuestion('${option.score}')">
+                            <div class="option-button-content">${option.text}</div>
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="hint-block">${question.hint}</div>
+            </div>
+        `;
+    }
+
+    function answerQuestion(scoreKey) {
+        scores[scoreKey]++;
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        quizArea.style.display = 'none';
+        resultArea.style.display = 'block';
+        progressFill.style.width = '100%';
+
+        let role, description;
+
+        if (scores.analyst > scores.developer) {
+            role = "Аналітик";
+            description = "Вам подобається розбиратися у складних взаємозв'язках, працювати з вимогами, знаходити приховані закономірності в даних та допомагати бізнесу приймати правильні рішення. Ви природжений стратег та дослідник.";
+        } else if (scores.developer > scores.analyst) {
+            role = "Програміст";
+            description = "Ваша стихія — створення та конструювання. Ви отримуєте задоволення, коли бачите, як абстрактна ідея перетворюється на працюючий код та функціональний продукт. Ви інженер за духом, який любить розв'язувати технічні головоломки.";
+        } else {
+            role = "Гібрид";
+            description = "Ваші інтереси розділені порівну! Ви можете стати чудовим розробником із глибоким розумінням бізнес-процесів, або аналітиком, який вміє писати скрипти для автоматизації власної роботи. Розгляньте роль системного архітектора.";
+        }
+
+        resultRole.textContent = role;
+        resultDescription.textContent = description;
+    }
+
+    // Start the quiz
+    loadQuestion();
+</script>
+
+</body>
+</html>
